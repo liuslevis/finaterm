@@ -81,6 +81,9 @@ once in each directory after cloning:
 
 - `../FutuOpenD` — Futu OpenAPI client used for QQQ (requires the OpenD GUI listening
   on `127.0.0.1:11111`). Without it the QQQ chart falls back to Yahoo Finance.
+  The account has no cryptocurrency quote permission, so BTC (and every other
+  `CC.*` pair) always comes from Yahoo Finance; a rejected Futu request is not
+  reported on the page, the status strip just lists the sources that answered.
 - `../usdata` — US macro/rate/credit series served over MCP. Works without credentials
   through FRED's public CSV download; set `FRED_API_KEY` (or `FED_API`) in
   `../.env` to use the official FRED API instead.

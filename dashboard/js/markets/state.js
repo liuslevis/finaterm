@@ -52,7 +52,7 @@ const ASSETS = {
   usdjpy: { name: "美元/日元", short: "USD/JPY", category: "fx", symbol: "JPY=X", digits: 2, color: "#ef9a9a" },
   gbpusd: { name: "英镑/美元", short: "GBP/USD", category: "fx", symbol: "GBPUSD=X", digits: 4, color: "#7986cb" },
   dxy: { name: "美元指数", short: "DXY", category: "fx", symbol: "DX-Y.NYB", digits: 2, color: "#ffee58" },
-  btc: { name: "比特币", short: "BTC", category: "crypto", symbol: "BTC-USD", futu: true, digits: 0, prefix: "$", color: "#f7931a" },
+  btc: { name: "比特币", short: "BTC", category: "crypto", symbol: "BTC-USD", digits: 0, prefix: "$", color: "#f7931a" },
   eth: { name: "以太坊", short: "ETH", category: "crypto", symbol: "ETH-USD", digits: 1, prefix: "$", color: "#8c9eff" },
   sol: { name: "Solana", short: "SOL", category: "crypto", symbol: "SOL-USD", digits: 2, prefix: "$", color: "#14f195" },
   gold: { name: "黄金期货", short: "GOLD", category: "commodities", symbol: "GC=F", digits: 1, prefix: "$", color: "#ffd166" },

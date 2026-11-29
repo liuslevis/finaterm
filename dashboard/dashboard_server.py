@@ -64,8 +64,9 @@ DEFAULT_HEADERS = {
 CACHE: dict[str, tuple[float, bytes, str]] = {}
 CACHE_LOCK = threading.Lock()
 SERVER_CACHE_TTL = 7 * 24 * 3600
+# Crypto quotes are not part of the account's Futu permission set, so BTC-USD always
+# comes from Yahoo Finance and is intentionally absent here.
 FUTU_ASSETS = {
-    "btc": ("CC.BTCUSD", "Asia/Shanghai"),
     "spy": ("US.SPY", "America/New_York"),
     "qqq": ("US.QQQ", "America/New_York"),
     "aapl": ("US.AAPL", "America/New_York"),

@@ -69,11 +69,14 @@ def main() -> int:
         assert '`实时数据已连接 [${connectedSources}]`' in page
         futu_assets = {
             "qqq", "spy", "aapl", "msft", "nvda", "tsla", "meta", "amzn",
-            "ebay", "googl", "soxl", "soxx", "intc", "btc", "hsi", "nikkei",
+            "ebay", "googl", "soxl", "soxx", "intc", "hsi", "nikkei",
         }
         assert futu_assets <= FUTU_ASSETS.keys()
         for asset in futu_assets:
-            assert re.search(rf"\\b{asset}: \\{{[^\\n]+futu: true", page)
+            assert re.search(rf"\b{asset}: \{{[^\n]+futu: true", page)
+        assert 'btc: { name: "比特币", short: "BTC", category: "crypto", symbol: "BTC-USD"' in page
+        assert not re.search(r"btc: \{[^\n]+futu: true", page), "BTC must stay on Yahoo Finance only"
+        assert "btc" not in FUTU_ASSETS
         assert '["stocks", "Stocks"]' in page
         assert '["bonds", "Bonds"]' in page
         assert 'usdataId: "fed_funds_rate"' in page
@@ -222,11 +225,11 @@ def main() -> int:
         assert "const rowsByKey = new Map(selectedKeys.map(key => [key, marketChartRows(key)]));" in page
         assert "dataPointCache.clear()" in page
         assert "futuErrors: new Map()" in page
-        assert 'setStatus("error", "Futu OpenD 连接失败 · 已回退 Yahoo")' in page
         assert "state.futuErrors.set(key, error.message)" in page
         assert "state.futuErrors.clear()" in page
-        assert "/无权限|权限不足|行情权限/.test(message)" in page
-        assert "Futu OpenD 已连接，但账号没有" in page
+        assert "Futu OpenD 连接失败" not in page
+        assert "已回退 Yahoo" not in page
+        assert "行情权限不足" not in page
         assert 'row.value === null || row.value === undefined || row.value === ""' in page
         assert 'data-workspace-tab="ipo"' in page
         assert 'id="ipoWorkspace"' in page

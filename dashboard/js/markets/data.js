@@ -331,34 +331,14 @@ async function loadMarkets() {
     showError("浏览器无法连接行情数据源。可稍后刷新，或使用本地 HTTP 服务打开本页以避免浏览器的跨域限制。");
   } else {
     const unavailable = failures.map(x => x.name || ASSETS[x.key].name);
-    if (state.futuErrors.size) {
-      const fallbackAssets = [...state.futuErrors.keys()].map(key => ASSETS[key]?.name || key);
-      const permissionErrors = [...state.futuErrors.values()].filter(message =>
-        /无权限|权限不足|行情权限/.test(message)
-      );
-      const onlyPermissionErrors = permissionErrors.length === state.futuErrors.size;
-      setStatus(
-        "error",
-        onlyPermissionErrors
-          ? `Futu ${fallbackAssets.join("、")}行情权限不足 · 已回退 Yahoo`
-          : "Futu OpenD 连接失败 · 已回退 Yahoo"
-      );
-      showError([
-        onlyPermissionErrors
-          ? `Futu OpenD 已连接，但账号没有${fallbackAssets.join("、")}行情权限；当前使用 Yahoo Finance 数据。`
-          : `Futu OpenD 连接失败；${fallbackAssets.join("、")}当前使用 Yahoo Finance 数据。`,
-        unavailable.length ? `暂时无法载入：${unavailable.join("、")}` : ""
-      ].filter(Boolean).join(" "));
-    } else {
-      const connectedSources = connectedDataSources(results);
-      setStatus(
-        failures.length ? "error" : "live",
-        failures.length
-          ? `部分数据不可用 · ${failures.length} 项`
-          : `实时数据已连接 [${connectedSources}]`
-      );
-      showError(unavailable.length ? `暂时无法载入：${unavailable.join("、")}` : "");
-    }
+    const connectedSources = connectedDataSources(results);
+    setStatus(
+      failures.length ? "error" : "live",
+      failures.length
+        ? `部分数据不可用 · ${failures.length} 项`
+        : `实时数据已连接 [${connectedSources}]`
+    );
+    showError(unavailable.length ? `暂时无法载入：${unavailable.join("、")}` : "");
   }
   renderAll();
 }
