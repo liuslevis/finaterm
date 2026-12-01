@@ -820,12 +820,14 @@ def is_dashboard_running(port: int) -> bool:
         return False
 
 
-def find_or_create_server(start_port: int) -> tuple[ThreadingHTTPServer | None, int]:
+def find_or_create_server(
+    start_port: int, host: str = "127.0.0.1"
+) -> tuple[ThreadingHTTPServer | None, int]:
     for port in range(start_port, start_port + 21):
         if is_dashboard_running(port):
             return None, port
         try:
-            server = ThreadingHTTPServer(("127.0.0.1", port), DashboardHandler)
+            server = ThreadingHTTPServer((host, port), DashboardHandler)
             server.daemon_threads = True
             return server, server.server_port
         except OSError:
@@ -835,6 +837,7 @@ def find_or_create_server(start_port: int) -> tuple[ThreadingHTTPServer | None, 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run the local finance dashboard")
+    parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
@@ -842,7 +845,7 @@ def main() -> int:
     if not INDEX.exists():
         raise SystemExit(f"Missing dashboard file: {INDEX}")
 
-    server, port = find_or_create_server(args.port)
+    server, port = find_or_create_server(args.port, args.host)
     url = f"http://127.0.0.1:{port}/"
     if not args.no_browser:
         webbrowser.open(url)

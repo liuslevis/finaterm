@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-28T10:23:03",
+ "generated_at": "2026-12-01T10:32:38",
  "display": [
   "2016-10-28",
-  "2026-11-27"
+  "2026-11-30"
  ],
  "unit": "亿元",
  "etfs": [
@@ -36,29 +36,29 @@
   }
  ],
  "kpi": {
-  "as_of": "2026-11-27",
-  "ratio": 1.15,
+  "as_of": "2026-11-30",
+  "ratio": 1.13,
   "ratio_first": 0.14,
-  "ratio_chg": 1.01,
-  "ratio_chg_pct": 719.8,
+  "ratio_chg": 0.99,
+  "ratio_chg_pct": 700.1,
   "peak": 2.19,
   "peak_date": "2025-04-18",
   "trough": 0.12,
   "trough_date": "2017-11-06",
-  "drawdown": -1.04,
-  "days_since_peak": 588,
-  "aum": 5638.9,
-  "aum_chg": 5073.5,
-  "aum_chg_pct": 897.3,
-  "float_mcap": 488742.9,
-  "total_mcap": 515228.7,
-  "shares": 1344.8,
-  "shares_chg": 1167.7,
-  "shares_chg_pct": 659.5,
-  "flow": 902.4,
-  "flow_20d": 1947.4,
-  "csi300": 4063.06,
-  "csi300_chg_pct": 21.6
+  "drawdown": -1.06,
+  "days_since_peak": 591,
+  "aum": 5572.3,
+  "aum_chg": 5006.9,
+  "aum_chg_pct": 885.5,
+  "float_mcap": 494908.1,
+  "total_mcap": 521728.0,
+  "shares": 1320.7,
+  "shares_chg": 1143.6,
+  "shares_chg_pct": 645.9,
+  "flow": 801.5,
+  "flow_20d": 1705.2,
+  "csi300": 4114.32,
+  "csi300_chg_pct": 23.2
  },
  "anchor": {
   "snapshot_at": "2026-11-28T10:23:02",
@@ -44167,6 +44167,24 @@
    "s_510330": 236.6935,
    "s_159919": 215.6962,
    "s_510310": 315.9874
+  },
+  {
+   "d": "2026-11-30",
+   "ratio": 1.1259,
+   "aum": 5572.3234,
+   "shares": 1320.712,
+   "flow": -100.949,
+   "flow_5d": 239.4132,
+   "flow_20d": 1705.2152,
+   "csi300": 4114.317,
+   "float_mcap": 494908.1053,
+   "ratio_chg_20d": 0.357,
+   "coverage": 4.0,
+   "flow_cum": 801.4698,
+   "s_510300": 556.6369,
+   "s_510330": 235.5415,
+   "s_159919": 213.9052,
+   "s_510310": 314.6284
   }
  ],
  "monthly": [
@@ -46350,21 +46368,21 @@
   },
   {
    "month": "2026-11",
-   "ratio": 1.15,
-   "ratio_chg": 0.41,
-   "aum": 5638.92,
-   "aum_ret": 58.65,
-   "shares": 1344.75,
-   "shares_chg": 474.38,
-   "flow": 1947.39,
-   "flow_pct_aum": 54.79,
-   "shares_510300": 576.37,
-   "shares_510330": 236.69,
-   "shares_159919": 215.7,
-   "shares_510310": 315.99,
-   "float_mcap": 488742.92,
-   "csi300": 4063.06,
-   "csi300_ret": 1.95
+   "ratio": 1.13,
+   "ratio_chg": 0.38,
+   "aum": 5572.32,
+   "aum_ret": 56.77,
+   "shares": 1320.71,
+   "shares_chg": 450.34,
+   "flow": 1846.44,
+   "flow_pct_aum": 51.95,
+   "shares_510300": 556.64,
+   "shares_510330": 235.54,
+   "shares_159919": 213.91,
+   "shares_510310": 314.63,
+   "float_mcap": 494908.11,
+   "csi300": 4114.32,
+   "csi300_ret": 3.23
   }
  ],
  "columns": [

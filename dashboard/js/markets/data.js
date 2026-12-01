@@ -1,14 +1,12 @@
 // 全球市场: data fetching (Yahoo proxy, Futu/AKShare, usdata, China macro) and load orchestration.
 
 async function fetchWithFallback(url) {
-  const servedLocally = ["localhost", "127.0.0.1"].includes(location.hostname);
-  const candidates = servedLocally
-    ? [`/api/proxy?url=${encodeURIComponent(url)}`]
-    : [
-        url,
-        `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
-      ];
+  const candidates = [
+    `/api/proxy?url=${encodeURIComponent(url)}`,
+    url,
+    `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
+  ];
   let lastError;
   for (const candidate of candidates) {
     try {
@@ -48,8 +46,7 @@ async function fetchAkshareMarket(asset, range) {
 
 async function fetchYahoo(key, asset, range = state.range) {
   return cachedDataPoints(`market:${key}:${range}`, async () => {
-    const servedLocally = ["localhost", "127.0.0.1"].includes(location.hostname);
-    if (servedLocally && asset.futu) {
+    if (asset.futu) {
       try {
         const response = await fetch(`/api/futu?asset=${encodeURIComponent(key)}&range=${encodeURIComponent(range)}`, {
           cache: "no-store"

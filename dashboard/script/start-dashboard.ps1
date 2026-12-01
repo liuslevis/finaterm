@@ -6,6 +6,7 @@ $ErrorActionPreference = "Stop"
 
 $dashboardRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $python = Join-Path $dashboardRoot ".venv\Scripts\python.exe"
+$hostAddress = if ($env:FINANCE_DASHBOARD_HOST) { $env:FINANCE_DASHBOARD_HOST } else { "0.0.0.0" }
 $port = if ($env:FINANCE_DASHBOARD_PORT) { $env:FINANCE_DASHBOARD_PORT } else { "63000" }
 $stateDir = Join-Path $env:LOCALAPPDATA "FinanceDashboard"
 $logDir = Join-Path $stateDir "logs"
@@ -78,7 +79,7 @@ if ($portInUse) {
 
 $dashboard = Start-Process `
     -FilePath $python `
-    -ArgumentList "dashboard_server.py", "--port", $port, "--no-browser" `
+    -ArgumentList "dashboard_server.py", "--host", $hostAddress, "--port", $port, "--no-browser" `
     -WorkingDirectory $dashboardRoot `
     -RedirectStandardOutput $stdoutLog `
     -RedirectStandardError $stderrLog `
