@@ -42,13 +42,14 @@ IPO 单独看解释力很弱。要把全部股权供给加总，再和增量资�
 | first_day_median, break_rate | Yahoo v8 chart 日线 | 自动 | 首日收盘 / 发行价 − 1。必须带 `events=split` 还原拆合股（否则会出现 +15000% 这种值） |
 | insider_sell / insider_buy | openinsider screener（S / P 类型） | 自动 | 每月约 5 页 × 1000 行，按交易日期归月。纯 10% 股东另列 |
 | margin, free_credit | FINRA margin statistics | 自动，被 403 时用 `manual.json.finra` 兜底 | 月末差分。单位 $M → $B |
-| spx_ret, mcap | Yahoo `^GSPC`、`^W5000` | 自动 | ^W5000 点位 ≈ 美股总市值（$B） |
+| spx_ret, mcap | Yahoo `^GSPC`、`^W5000` 日线 | 自动 | 取每月最后一个交易日收盘。不要用月线：^W5000 月线时间戳落在上月最后一天，会整体错位一个月。^W5000 点位 ≈ 美股总市值（$B） |
 | etf_us_equity | First Trust「ETF Data Watch: Asset Flows Monitor」月报（FactSet） | 手工 | 每月约 8–12 日发布上月数据，PDF 本地可下载 |
 | mf_domestic_equity | ICI Trends in Mutual Fund Investing「Domestic equity」net new cash flow | 手工 | 每月约 28–31 日发布上月数据（比 ETF 晚约 3 周，最新月通常先用估算）。ici.org 本地 403，web_fetch 任何 `trends_MM_YY` 都会跳到最新一期；历史月份用 Wayback：先查 `web.archive.org/cdx/search/cdx?url=ici.org/research/stats/trends*`（iciglobal.org 同理），再 curl 快照。不要用 ICI「Active and Index Investing」（含 ETF） |
 | follow_on, convertible | ICR 季度 ECM review（icrinc.com） | 手工，季度值 ÷ 3 | 增发包含大宗交易 |
 | buyback, dividend | S&P DJI（Howard Silverblatt）季度报告 | 手工，季度值 ÷ 3 | 最新季度缺失时沿用上季度，并在 caveats 里标注为估算 |
 
 不可用：SEC、ICI、etf.com、ycharts、spglobal 直连（403/405），FRED 超时。web_fetch 可以访问 FINRA 和 icrinc.com。
+Nasdaq API 会按 TLS 指纹拦截 urllib（403），`http()` 遇 403 时自动改用 `curl` + 浏览器 UA；curl 不带浏览器 UA 会直接挂起。ICI 本地 403 时，web_search「ICI Trends in Mutual Fund Investing {月份}」的摘要通常带有 Domestic equity 数值。
 
 ## 刷新步骤（每月 10 日后）
 

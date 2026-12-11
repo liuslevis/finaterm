@@ -10,7 +10,10 @@ dashboard_server.py 启动时会在后台自动运行本脚本；也可手动运
 """
 import json
 import re
+import shutil
+import subprocess
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -39,15 +42,32 @@ DEMAND_KEYS = ("etf_us_equity", "mf_domestic_equity", "margin")
 MF_FILL_WINDOW = 3  # ICI 月报比 ETF 月报晚约 3 周，缺月用此前 3 个月均值估算
 
 
+def curl(url: str, timeout: int) -> str:
+    headers = [arg for key, value in UA.items() for arg in ("-H", f"{key}: {value}")]
+    result = subprocess.run(["curl", "-sSfL", "-m", str(timeout), *headers, url],
+                            capture_output=True, check=True, timeout=timeout + 10,
+                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return result.stdout.decode("utf-8", "ignore")
+
+
 def http(url: str, timeout: int = 60) -> str:
     for attempt in range(3):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 return r.read().decode("utf-8", "ignore")
+        except urllib.error.HTTPError as error:
+            # Nasdaq 按 TLS 指纹拦截 urllib（403），curl 带同样的 UA 可以通过
+            if error.code == 403 and shutil.which("curl"):
+                try:
+                    return curl(url, timeout)
+                except Exception:
+                    pass
+            if attempt == 2:
+                raise
         except Exception:
             if attempt == 2:
                 raise
-            time.sleep(2 + attempt * 3)
+        time.sleep(2 + attempt * 3)
     return ""
 
 
@@ -153,7 +173,8 @@ def download(start: str, end: str) -> None:
     print("download openinsider", sum(map(len, insider.values())), "rows", flush=True)
 
     yahoo_start = (pd.Period(start, "M") - 1).start_time.isoformat()
-    yahoo = {s: fetch_yahoo(s, yahoo_start) for s in ("^GSPC", "^W5000")}
+    # 用日线取月末收盘：^W5000 的月线时间戳会落到上月最后一天，导致整体错位一个月
+    yahoo = {s: fetch_yahoo(s, yahoo_start, interval="1d") for s in ("^GSPC", "^W5000")}
     (RAW / "yahoo.json").write_text(json.dumps(yahoo, indent=0), encoding="utf-8")
     try:
         (RAW / "finra.json").write_text(json.dumps(fetch_finra(), indent=0), encoding="utf-8")

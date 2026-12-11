@@ -23,16 +23,18 @@ cd dashboard
 uv sync
 ```
 
-Start it in the background on Windows with PowerShell:
-
-```powershell
-.\script\start-dashboard.ps1
-```
-
-You can also use Command Prompt:
+Start it in the background on Windows:
 
 ```batch
 script\start-dashboard.cmd
+```
+
+The `.cmd` wrapper runs PowerShell with `-ExecutionPolicy Bypass`, so it also works
+on machines that refuse unsigned local scripts. To call the PowerShell script
+directly, pass the same flag:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\script\start-dashboard.ps1
 ```
 
 On macOS:
@@ -54,7 +56,7 @@ FINANCE_DASHBOARD_PORT=63001 ./script/start-dashboard.sh
 ```
 
 After updating the code, restart the script-managed process with
-`.\script\start-dashboard.ps1 -Restart` on Windows or
+`script\start-dashboard.cmd -Restart` on Windows or
 `./script/start-dashboard.sh --restart` on macOS. The scripts only stop the PID
 they recorded and will not terminate an unknown process using the same port.
 

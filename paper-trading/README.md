@@ -56,5 +56,6 @@ cd paper-trading && uv run python -m unittest test_engine                 # 引�
 ## 当前策略
 
 - `brent-v2`：Brent 区间 v2，2026-11-10 起 $10,000。研究与回测见 `predictor/brent-regr/README.md`；OPEC+ 会议日期在
-  `strategies/opec.py`，需要每月按 opec.org 公告补充（`2026-06-07`、`2026-11-29` 为推断）。
+  `strategies/opec.py`，需要每月按 opec.org 公告补充（`2026-06-07`、`2026-11-29` 为推断；`2027-06-06` 为 2026-11-29
+  新闻稿公布的下届部长会，七国月会与 JMMC 日期公布后补充）。
 - `qqq-dca`：QQQ 定投，2026-09-10 起每个美股交易日开盘买 $10。

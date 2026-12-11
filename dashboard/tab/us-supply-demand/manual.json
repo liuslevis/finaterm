@@ -1,8 +1,8 @@
 {
- "updated": "2026-11-05",
+ "updated": "2026-12-02",
  "commentary": {
-  "as_of": "2026-09",
-  "text": "口径更新：增量资金已计入 ICI 美股共同基金净流出（每月 −$38~−115B），供需差水平比此前 ETF-only 口径低约 $40–115B/月，z6 方向基本不变。7月：供需差全年最弱（+$12B / 1.5bp，扣分红 −$45B / −5.9bp，z6 −1.4）。供给端有 SK hynix ADR（$26.5B）等，IPO 合计 $31.5B，6–7 月共 ~$116B；需求端融资余额 −$85B 去杠杆，基金净流入（ETF+共同基金）仅 +$12B。8月：融资余额回补 +$37B，但 ETF +$76B 被共同基金 −$86B 抵消，基金净流入 −$10B；供需差 +$128B / 17bp（扣分红 +$71B），z6 ≈ 0。内部人卖出升至 $18.9B，是年内高点。9月：ETF 流入降至 $38B，共同基金 −$80B，基金净流入 −$42B，为样本期最弱；增量资金转负（−$16B），供需差 +$99B / 13bp（扣分红 +$42B / 5.6bp），z6 −0.4。IPO 只有 6 家，首日破发率 75%、首日中位数 −6%，一级市场明显降温；同月美联储加息 25bp，10Y 5.27%。结论：美股净股权供给长期为负（回购+分红 ≈ $150B/月，大于发行），供需差为正主要靠回购和分红托底；ETF 流入大部分是从主动共同基金迁出，合并后的基金净流入接近零，边际变化更多由融资余额驱动。三季度基金资金逐月走弱，情绪指标领先走弱。留意 12 月：SpaceX（$75B，6/12 上市）锁定期到期，届时 lockup_ref 会出现尖峰。"
+  "as_of": "2026-10",
+  "text": "7–9 月：供需差 +$12B / +$128B / +$99B（1.5 / 16.6 / 13.0bp），z6 −1.4 → −0.1 → −0.5；ETF 流入大部分被共同基金净流出抵消，基金合计净流入从 +$12B 降到 9 月 −$42B，边际变化主要由融资余额驱动。10 月：ETF 回升到 +$82.7B，但 ICI 国内股票型共同基金净流出 −$587B（常态 −$40~−115B，指数型占 −$447B），融资余额 −$31.7B，增量资金 −$536B，供需差 −$424B / −56bp（扣分红 −$480B / −64bp），z6 −2.0，是样本期最弱。但这笔共同基金流出高度疑似一次性迁出到 ICI 统计范围外的载体（ICI 指数型 MF+ETF 合计同样 −$447B，不是转入 ETF），未必是二级市场净卖出；按前 3 个月均值替代，10 月供需差约 +$84B / 11bp，与 9 月相近。S&P500 10 月 −0.9%。供给端仍偏低：非 SPAC IPO 11 家仅 $1.2B（另有 SPAC 6 家），内部人卖出 $8.3B；回购/分红仍为季度估算。情绪略有修复：首日破发率从 9 月 75% 降到 33%，首日中位数 +3.8%；新递表 29 家、撤回 7 家。结论：剔除 ICI 异常值后，资金面与 9 月持平、略偏弱，未见明显恶化；需等 11 月 ICI 数据确认 10 月是否为一次性事件。留意：11 月 ETF（First Trust 约 12/8–12 发布）与 ICI（约 12/28）数据；12 月 SpaceX（$75B，6/12 上市）锁定期到期，lockup_ref 会出现尖峰。"
  },
  "monthly": {
   "etf_us_equity": {
@@ -17,7 +17,8 @@
    "2026-06": 100.9,
    "2026-07": 82.9,
    "2026-08": 76.0,
-   "2026-09": 38.4
+   "2026-09": 38.4,
+   "2026-10": 82.7
   },
   "mf_domestic_equity": {
    "2025-10": -104.213,
@@ -31,7 +32,8 @@
    "2026-06": -81.595,
    "2026-07": -70.648,
    "2026-08": -85.974,
-   "2026-09": -80.424
+   "2026-09": -80.424,
+   "2026-10": -586.971
   }
  },
  "quarterly": {
@@ -121,6 +123,11 @@
     1480054,
     215328,
     218581
+   ],
+   "2026-10": [
+    1448360,
+    210290,
+    212890
    ]
   }
  },
@@ -137,7 +144,8 @@
    "2026-06": "https://www.ftportfolios.com/Commentary/Insights/2026/7/13/asset-flows-monitor-july-2026-edition",
    "2026-07": "https://www.ftportfolios.com/Commentary/Insights/2026/8/12/asset-flows-monitor-august-2026-edition",
    "2026-08": "https://www.ftportfolios.com/Commentary/Insights/2026/9/8/asset-flows-monitor-september-2026-edition",
-   "2026-09": "https://www.ftportfolios.com/Commentary/Insights/2026/10/8/asset-flows-monitor-october-2026-edition"
+   "2026-09": "https://www.ftportfolios.com/Commentary/Insights/2026/10/8/asset-flows-monitor-october-2026-edition",
+   "2026-10": "https://www.ftportfolios.com/Commentary/Insights/2026/11/9/asset-flows-monitor-november-2026-edition"
   },
   "etf_all_equity": {
    "2025-10": "https://www.ftportfolios.com/Commentary/Insights/2025/11/10/asset-flows-monitor-november-2025-edition",
@@ -151,7 +159,8 @@
    "2026-06": "https://www.ftportfolios.com/Commentary/Insights/2026/7/13/asset-flows-monitor-july-2026-edition",
    "2026-07": "https://www.ftportfolios.com/Commentary/Insights/2026/8/12/asset-flows-monitor-august-2026-edition",
    "2026-08": "https://www.ftportfolios.com/Commentary/Insights/2026/9/8/asset-flows-monitor-september-2026-edition",
-   "2026-09": "https://www.ftportfolios.com/Commentary/Insights/2026/10/8/asset-flows-monitor-october-2026-edition"
+   "2026-09": "https://www.ftportfolios.com/Commentary/Insights/2026/10/8/asset-flows-monitor-october-2026-edition",
+   "2026-10": "https://www.ftportfolios.com/Commentary/Insights/2026/11/9/asset-flows-monitor-november-2026-edition"
   },
   "mf_domestic_equity": {
    "2025-10": "https://web.archive.org/web/20251230220321/https://www.ici.org/research/stats/trends_11_25 (Nov-2025 release, Oct column)",
@@ -165,7 +174,8 @@
    "2026-06": "https://www.ici.org/research/stats/trends_07_26 (Jul-2026 release, Jun column)",
    "2026-07": "https://www.ici.org/research/stats/trends_07_26",
    "2026-08": "https://web.archive.org/web/20261011022829/https://www.ici.org/research/stats/trends_08_26",
-   "2026-09": "https://www.ici.org/research/stats/trends-09-26"
+   "2026-09": "https://www.ici.org/research/stats/trends-09-26",
+   "2026-10": "https://www.ici.org/research/stats/trends_10_26"
   },
   "follow_on": {
    "2026Q1": "https://icrinc.com/news-resources/q1-2026-equity-capital-markets-review/",
@@ -188,7 +198,8 @@
  },
  "caveats": [
   "回购/分红 2025Q4–2026Q2 为估算（S&P DJI 2026 年季度报告尚未可得），刷新时优先替换为官方值",
-  "美股共同基金（ICI 国内股票型，不含 ETF/FoF）每月净流出 −$38~−115B，已计入增量资金；ETF 流入很大一部分是从共同基金迁移过来的，两者需合并看"
+  "美股共同基金（ICI 国内股票型，不含 ETF/FoF）每月净流出 −$38~−115B，已计入增量资金；ETF 流入很大一部分是从共同基金迁移过来的，  两者需合并看",
+  "2026-10 ICI 国内股票型共同基金净流出 −$587B（官方值，约为常态 5–7 倍；其中指数型 −$447B，且 ICI 指数型 MF+ETF 合计同样 −$447B，说明不是转入 ETF）。疑为一次性迁出到 ICI 统计范围外的载体（如 CIT/独立账户），未必是二级市场净卖出；若按前 3 个月均值（约 −$79B）计，10 月供需差约 +$84B / 11bp"
  ],
  "notes": [
   "ETF values (FactSet via First Trust ETF Data Watch: Asset Flows Monitor) parsed directly from each monthly PDF; each edition reports the prior month. etf_all_equity = 'Equity ETFs had net inflows totaling ...' bullet.",
