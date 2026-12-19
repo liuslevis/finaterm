@@ -1,0 +1,55 @@
+{
+ "id": "div-income",
+ "name": "长期收息组合",
+ "desc": "A股国有大行50% · 港股中移动/建行/工行20% · SCHD 30% · 税后分红再投资 · 每年初再平衡（人民币计价）",
+ "start": "2026-09-10",
+ "capital": 1000000,
+ "support": [
+  {
+   "key": "nav",
+   "label": "组合市值",
+   "fmt": "usd"
+  },
+  {
+   "key": "income",
+   "label": "累计税后分红",
+   "fmt": "usd"
+  },
+  {
+   "key": "income_pct",
+   "label": "累计分红 / 本金",
+   "fmt": "pct2"
+  },
+  {
+   "key": "ttm_yield",
+   "label": "组合税后股息率（持仓 × 近12月每股分红）",
+   "fmt": "pct2"
+  },
+  {
+   "key": "w_a_banks",
+   "label": "A股大行占比（目标 50%）",
+   "fmt": "pct1"
+  },
+  {
+   "key": "w_hk",
+   "label": "港股占比（目标 20%）",
+   "fmt": "pct1"
+  },
+  {
+   "key": "w_us",
+   "label": "SCHD 占比（目标 30%）",
+   "fmt": "pct1"
+  },
+  {
+   "key": "cash",
+   "label": "现金",
+   "fmt": "usd"
+  },
+  {
+   "key": "next_rebalance",
+   "label": "下次再平衡",
+   "fmt": "text"
+  }
+ ],
+ "currency": "¥"
+}

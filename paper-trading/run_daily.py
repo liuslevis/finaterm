@@ -100,8 +100,14 @@ def main() -> int:
         if args.git:
             git_pull()
         symbols = sorted({s for st in STRATEGIES for s in st.DATA} | set(BENCHMARKS))
+        unadjusted = {s for st in STRATEGIES for s in getattr(st, "UNADJUSTED", [])}
+        fx = {s: pair for st in STRATEGIES for s, pair in getattr(st, "FX", {}).items()}
+        adjusted = {s for st in STRATEGIES for s in st.DATA if s not in getattr(st, "UNADJUSTED", [])} | set(BENCHMARKS)
+        if unadjusted & (adjusted | set(fx.values())):
+            raise ValueError(f"同一代码不能既用复权又用不复权价格：{sorted(unadjusted & adjusted)}")
         bench_start = (pd.Timestamp(min(st.START for st in STRATEGIES)) - pd.Timedelta(days=30)).date().isoformat()
-        market = Market(symbols, HISTORY_START, need_gpr=any(st.NEED_GPR for st in STRATEGIES), cn_start=bench_start)
+        market = Market(symbols, HISTORY_START, need_gpr=any(st.NEED_GPR for st in STRATEGIES), cn_start=bench_start,
+                        unadjusted=tuple(sorted(unadjusted)), fx=fx)
         parts = []
         for st in STRATEGIES:
             n = run_strategy(st, market)

@@ -1,9 +1,19 @@
 {
- "cash": 10052.943608,
- "holdings": {},
+ "cash": 7553.482508,
+ "holdings": {
+  "BNO": 45.0
+ },
  "invested": 10000.0,
- "nav": 10052.943608,
- "twr": 1.005294360793025,
- "last_date": "2026-12-08",
- "pending": []
+ "nav": 10212.982439,
+ "twr": 1.021298243900045,
+ "last_date": "2026-12-18",
+ "pending": [
+  {
+   "symbol": "BNO",
+   "side": "sell",
+   "shares": "all",
+   "reason": "平仓：回到均线",
+   "signal_date": "2026-12-18"
+  }
+ ]
 }

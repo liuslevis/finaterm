@@ -50,16 +50,35 @@ def fetch_tencent(symbol: str, start: str) -> pd.DataFrame:
     return df[df.index >= pd.Timestamp(start)][["Open", "High", "Low", "Close"]]
 
 
-def fetch_prices(symbols: list[str], start: str, cn_start: str | None = None) -> dict[str, pd.DataFrame]:
+def fetch_prices(symbols: list[str], start: str, cn_start: str | None = None,
+                 unadjusted: tuple[str, ...] = ()) -> dict[str, pd.DataFrame]:
+    """unadjusted 中的代码取不复权价格，并带 Dividends / Stock Splits 列（供收息策略自行记分红）。"""
     import yfinance as yf
 
     (CACHE / "prices").mkdir(parents=True, exist_ok=True)
-    us = [s for s in symbols if not is_cn(s)]
-    raw = yf.download(us, start=start, auto_adjust=True, group_by="ticker", progress=False, threads=True)
+    unadjusted = set(unadjusted)
+    us = [s for s in symbols if not is_cn(s) and s not in unadjusted]
+    opts = dict(start=start, group_by="ticker", progress=False, threads=True, timeout=30)
+    adj = yf.download(us, auto_adjust=True, **opts) if us else None
+    unadj = yf.download(sorted(unadjusted), auto_adjust=False, actions=True, **opts) if unadjusted else None
+    raw = {}
+    for sym in sorted(unadjusted):
+        # Yahoo 并发请求偶发超时，缺数据的代码逐只重试
+        df = unadj
+        for _ in range(3):
+            if df is not None and sym in df.columns.get_level_values(0) and df[sym].Close.notna().any():
+                raw[sym] = df[sym]
+                break
+            df = yf.download([sym], auto_adjust=False, actions=True, **{**opts, "threads": False})
     out = {}
     for sym in symbols:
         try:
-            df = fetch_tencent(sym, cn_start or start) if is_cn(sym) else raw[sym][["Open", "High", "Low", "Close"]]
+            if is_cn(sym):
+                df = fetch_tencent(sym, cn_start or start)
+            elif sym in unadjusted:
+                df = raw[sym][["Open", "High", "Low", "Close", "Dividends", "Stock Splits"]]
+            else:
+                df = adj[sym][["Open", "High", "Low", "Close"]]
             df = df.dropna(subset=["Close"])
         except Exception:
             df = pd.DataFrame()
@@ -91,9 +110,24 @@ def fetch_gpr() -> pd.Series:
     return g.dropna()
 
 
+def to_base_currency(df: pd.DataFrame, rate: pd.Series) -> pd.DataFrame:
+    """价格与每股分红乘以当日汇率收盘（缺失沿用前值），换算成策略记账货币。"""
+    r = rate.reindex(df.index.union(rate.index)).ffill().bfill().reindex(df.index)
+    df = df.copy()
+    for col in ("Open", "High", "Low", "Close", "Dividends"):
+        if col in df:
+            df[col] = df[col] * r
+    return df
+
+
 class Market:
-    def __init__(self, symbols: list[str], start: str, need_gpr: bool, cn_start: str | None = None):
-        self.prices = fetch_prices(sorted(set(symbols)), start, cn_start)
+    def __init__(self, symbols: list[str], start: str, need_gpr: bool, cn_start: str | None = None,
+                 unadjusted: tuple[str, ...] = (), fx: dict[str, str] | None = None):
+        """fx: {代码: 汇率代码}，如 {"0941.HK": "HKDCNY=X"}，该代码的价格与分红换算成汇率的报价货币。"""
+        fx = fx or {}
+        self.prices = fetch_prices(sorted(set(symbols) | set(fx.values())), start, cn_start, tuple(unadjusted))
+        for sym, pair in fx.items():
+            self.prices[sym] = to_base_currency(self.prices[sym], self.prices[pair].Close)
         self.gpr = fetch_gpr() if need_gpr else None
 
     def __getitem__(self, symbol: str) -> pd.DataFrame:

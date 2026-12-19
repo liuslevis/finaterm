@@ -15,7 +15,7 @@ function ptPct(value, digits = 2) {
 
 function ptUsd(value, digits = 2) {
   if (!Number.isFinite(value)) return "--";
-  return `${value < 0 ? "−" : ""}$${Math.abs(value).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+  return `${value < 0 ? "−" : ""}${ptState.currency || "$"}${Math.abs(value).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 }
 
 function ptTone(value) {
@@ -182,6 +182,7 @@ function renderPt() {
   if (!data.strategies.some(item => item.id === ptState.selected)) ptState.selected = data.strategies[0]?.id;
   renderPtPicker();
   const strategy = data.strategies.find(item => item.id === ptState.selected);
+  ptState.currency = strategy?.currency || "$";
   const summary = strategy && ptSummary(strategy);
   if (!summary) {
     document.getElementById("ptNote").textContent = "该策略尚无已收盘交易日";

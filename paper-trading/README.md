@@ -30,8 +30,9 @@ cd paper-trading && uv run python -m unittest test_engine                 # 引�
 | `state/<id>/nav.csv` | 每日现金、持仓、净值、入金、累计投入、时间加权净值 |
 | `state/<id>/trades.csv` | 成交记录（成交日、信号日、股数、开盘价、金额、费用、原因） |
 | `state/<id>/signals.csv` | 每日收盘的支持数据快照（列由策略 `SUPPORT` 定义） |
-| `state/<id>/account.json` | 续跑状态：现金、持仓、待成交挂单 |
-| `state/<id>/meta.json` | 名称、说明、起始日、本金、支持数据字段 |
+| `state/<id>/account.json` | 续跑状态：现金、持仓、待成交挂单（收息策略另有累计税后分红 `income`） |
+| `state/<id>/meta.json` | 名称、说明、起始日、本金、支持数据字段、记账货币（可选） |
+| `state/<id>/dividends.csv` | 收息策略的分红入账（除息日、开盘前持股、每股分红、税前、预扣税、税后） |
 
 ## 新增策略
 
@@ -51,6 +52,16 @@ cd paper-trading && uv run python -m unittest test_engine                 # 引�
 
 订单：`{"symbol", "side": "buy"|"sell", "weight"|"amount"|"shares": "all", "reason"}`。
 
+可选（收息策略）：
+
+| 名称 | 含义 |
+|---|---|
+| `DIVIDENDS` | `True` 时按除息日、开盘前持股把分红记入现金；某标的当日休市（如 A/H 股假期）的挂单顺延，不丢弃 |
+| `UNADJUSTED` | 用不复权价格（含 `Dividends` / `Stock Splits` 列）的代码；默认价格为含息复权，会重复计算分红。同一代码不能同时被其他策略按复权价格使用 |
+| `DIV_TAX` | `{代码: 预扣税率}`，未列出的按 0 |
+| `FX` | `{代码: 汇率代码}`，如 `{"0941.HK": "HKDCNY=X"}`，价格与分红按当日汇率换算成记账货币 |
+| `CURRENCY` | dashboard 金额符号，默认 `$` |
+
 改策略参数会让后续信号与已入账历史不一致；要重来就换一个新 `ID`（旧目录保留作记录）。
 
 ## 当前策略
@@ -59,3 +70,7 @@ cd paper-trading && uv run python -m unittest test_engine                 # 引�
   `strategies/opec.py`，需要每月按 opec.org 公告补充（`2026-06-07`、`2026-11-29` 为推断；`2027-06-06` 为 2026-11-29
   新闻稿公布的下届部长会，七国月会与 JMMC 日期公布后补充）。
 - `qqq-dca`：QQQ 定投，2026-09-10 起每个美股交易日开盘买 $10。
+- `div-income`：长期收息组合，2026-09-10 起 ¥1,000,000，人民币计价。A 股六大行各 1/12（共 50%）、港股中国移动 10% /
+  建行 H 5% / 工行 H 5%、SCHD 30%；首日开盘建仓，税后分红（A 股按长期持有免税、港股通 20%、美股 10%）现金满 ¥5,000
+  后买入最低配标的，每年第一个交易日收盘信号、次日开盘再平衡。简化：分红按除息日入账，整股成交（不按每手股数取整），
+  港股/美股按 Yahoo 汇率换算。
